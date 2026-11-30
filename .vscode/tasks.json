@@ -137,10 +137,7 @@
       "detail": "Run unit tests and enforce coverage thresholds.",
       "type": "shell",
       "command": "pnpm run test:coverage",
-      "group": {
-        "kind": "test",
-        "isDefault": true
-      }
+      "group": "test"
     },
     {
       "label": "Test: End-to-end",
@@ -148,6 +145,20 @@
       "type": "shell",
       "command": "pnpm run e2e",
       "group": "test"
+    },
+    {
+      "label": "Test: All",
+      "detail": "Run type checks, unit tests with coverage, and end-to-end tests.",
+      "dependsOn": [
+        "Test: Types",
+        "Test: Unit (coverage)",
+        "Test: End-to-end"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
     },
     {
       "label": "Verify: Gate",
