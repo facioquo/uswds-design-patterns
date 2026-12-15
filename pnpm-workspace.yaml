@@ -11,3 +11,8 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   workerd: true
+
+# markdownlint parses math through micromark-extension-math, whose katex range
+# carries a prototype-pollution advisory; markdownlint never renders math.
+overrides:
+  "micromark-extension-math>katex": ^0.19.1
