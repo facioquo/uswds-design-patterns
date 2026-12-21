@@ -30,7 +30,7 @@ In VS Code, the **Setup: Developer tools** task runs the first two steps. The [s
 ```bash
 pnpm run lint             # ESLint, Prettier, markdownlint, ShellCheck, and type checks
 pnpm run lint:fix         # apply the available fixes
-pnpm run lint:workflows   # actionlint; CI runs it in its own workflow
+pnpm run lint:workflows   # actionlint; not in `lint`, whose CI runner lacks it
 ```
 
 ## Testing
