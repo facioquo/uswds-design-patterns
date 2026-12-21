@@ -23,3 +23,7 @@ playwright-report/
 # Repository additions
 .angular/
 .playwright/
+
+# ESLint formats these: one element per line in arrays
+.vscode/*.json
+.vscode/*.jsonc

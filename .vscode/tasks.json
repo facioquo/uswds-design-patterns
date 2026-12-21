@@ -16,7 +16,9 @@
       "detail": "Install ShellCheck, actionlint, and Playwright's browsers",
       "type": "shell",
       "command": "bash scripts/setup-tools.sh",
-      "dependsOn": ["Install: Node packages"],
+      "dependsOn": [
+"Install: Node packages"
+],
       "dependsOrder": "sequence"
     },
     {
@@ -65,14 +67,20 @@
       "detail": "Run ESLint, Prettier, markdownlint, ShellCheck, and type checks.",
       "type": "shell",
       "command": "pnpm run lint",
-      "problemMatcher": ["$markdownlint", "$eslint-stylish"]
+      "problemMatcher": [
+"$markdownlint",
+"$eslint-stylish"
+]
     },
     {
       "label": "Lint: All (fix)",
       "detail": "Apply available ESLint, Prettier, and Markdown fixes.",
       "type": "shell",
       "command": "pnpm run lint:fix",
-      "problemMatcher": ["$markdownlint", "$eslint-stylish"]
+      "problemMatcher": [
+"$markdownlint",
+"$eslint-stylish"
+]
     },
     {
       "label": "Lint: Markdown (verify)",
@@ -157,7 +165,11 @@
     {
       "label": "Test: All",
       "detail": "Run type checks, unit tests with coverage, and end-to-end tests.",
-      "dependsOn": ["Lint: Typecheck", "Test: Unit (coverage)", "Test: End-to-end"],
+      "dependsOn": [
+"Lint: Typecheck",
+"Test: Unit (coverage)",
+"Test: End-to-end"
+],
       "dependsOrder": "sequence",
       "group": {
         "kind": "test",
@@ -173,7 +185,11 @@
         "kind": "build",
         "isDefault": true
       },
-      "problemMatcher": ["$markdownlint", "$eslint-stylish", "$tsc"]
+      "problemMatcher": [
+"$markdownlint",
+"$eslint-stylish",
+"$tsc"
+]
     },
     {
       "label": "Run: Website",
