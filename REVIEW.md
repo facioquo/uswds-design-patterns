@@ -15,6 +15,7 @@
 
 - Formatting, lint, typecheck, and test failures; CI enforces them.
 - A `tsx` devDependency or `tsx <file>.ts` script: repository scripts run under `tsx` by design, even where Node can strip types. Never suggest `node <file>.ts`.
+- That linter installs are unpinned, by design: actionlint is built from `main`, not a pinned commit or `@latest`, and rebuilt on every setup.
 
 ## Org review preferences
 
