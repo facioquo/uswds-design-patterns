@@ -23,9 +23,7 @@ export class AppTitleStrategy extends TitleStrategy {
     const deepest = this.hasRoot(snapshot) ? this.getDeepestRoute(snapshot.root) : undefined;
     const meta = (deepest?.data["meta"] as PageMeta | undefined) ?? {};
     const description =
-      meta.description ??
-      (deepest?.data["description"] as string | undefined) ??
-      SITE_DESCRIPTION;
+      meta.description ?? (deepest?.data["description"] as string | undefined) ?? SITE_DESCRIPTION;
     const imageRaw =
       meta.image ?? (deepest?.data["image"] as string | undefined) ?? SOCIAL_IMAGE_PATH;
     const origin = typeof location !== "undefined" && location.origin ? location.origin : "";
