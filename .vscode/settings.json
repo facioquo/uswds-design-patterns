@@ -40,7 +40,7 @@
     "editor.formatOnSave": true
   },
   "eslint.validate": [
-"typescript",
-"html"
-]
+    "typescript",
+    "html"
+  ]
 }

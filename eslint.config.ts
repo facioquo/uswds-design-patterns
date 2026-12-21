@@ -74,7 +74,8 @@ export default defineConfig(
     plugins: { jsonc },
     rules: {
       "jsonc/array-element-newline": ["error", "always"],
-      "jsonc/array-bracket-newline": ["error", { multiline: true, minItems: 1 }]
+      "jsonc/array-bracket-newline": ["error", { multiline: true, minItems: 1 }],
+      "jsonc/indent": ["error", 2]
     }
   },
   markdown.configs.processor,

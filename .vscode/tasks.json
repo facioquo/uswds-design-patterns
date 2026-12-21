@@ -17,8 +17,8 @@
       "type": "shell",
       "command": "bash scripts/setup-tools.sh",
       "dependsOn": [
-"Install: Node packages"
-],
+        "Install: Node packages"
+      ],
       "dependsOrder": "sequence"
     },
     {
@@ -68,9 +68,9 @@
       "type": "shell",
       "command": "pnpm run lint",
       "problemMatcher": [
-"$markdownlint",
-"$eslint-stylish"
-]
+        "$markdownlint",
+        "$eslint-stylish"
+      ]
     },
     {
       "label": "Lint: All (fix)",
@@ -78,9 +78,9 @@
       "type": "shell",
       "command": "pnpm run lint:fix",
       "problemMatcher": [
-"$markdownlint",
-"$eslint-stylish"
-]
+        "$markdownlint",
+        "$eslint-stylish"
+      ]
     },
     {
       "label": "Lint: Markdown (verify)",
@@ -166,10 +166,10 @@
       "label": "Test: All",
       "detail": "Run type checks, unit tests with coverage, and end-to-end tests.",
       "dependsOn": [
-"Lint: Typecheck",
-"Test: Unit (coverage)",
-"Test: End-to-end"
-],
+        "Lint: Typecheck",
+        "Test: Unit (coverage)",
+        "Test: End-to-end"
+      ],
       "dependsOrder": "sequence",
       "group": {
         "kind": "test",
@@ -186,10 +186,10 @@
         "isDefault": true
       },
       "problemMatcher": [
-"$markdownlint",
-"$eslint-stylish",
-"$tsc"
-]
+        "$markdownlint",
+        "$eslint-stylish",
+        "$tsc"
+      ]
     },
     {
       "label": "Run: Website",
