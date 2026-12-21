@@ -32,5 +32,11 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "exclude": ["src/**/*.spec.ts", "setup-vitest.ts", "e2e/**/*.ts", "playwright.config.ts"]
+  "exclude": [
+    "src/**/*.spec.ts",
+    "setup-vitest.ts",
+    "e2e/**/*.ts",
+    "playwright.config.ts",
+    "scripts/*.ts"
+  ]
 }

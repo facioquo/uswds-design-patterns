@@ -12,28 +12,32 @@
   },
   "tasks": [
     {
-      "label": "Install: Dependencies",
+      "label": "Setup: Developer tools",
+      "detail": "Install ShellCheck, actionlint, and Playwright's browsers",
+      "type": "shell",
+      "command": "bash scripts/setup-tools.sh",
+      "dependsOn": [
+        "Install: Node packages"
+      ],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "Install: Node packages",
       "detail": "Install workspace dependencies.",
       "type": "shell",
       "command": "pnpm install"
     },
     {
-      "label": "Install: Playwright browsers",
-      "detail": "Install the browsers required by the end-to-end test suite.",
-      "type": "shell",
-      "command": "pnpm run e2e:install"
-    },
-    {
-      "label": "Check: Dependencies",
+      "label": "Check: Node packages",
       "detail": "Report available dependency updates across the workspace.",
       "type": "shell",
-      "command": "pnpm dlx npm-check-updates --deep --peer"
+      "command": "pnpm run deps:check"
     },
     {
-      "label": "Update: Dependencies",
+      "label": "Update: Node packages",
       "detail": "Update compatible dependency declarations and refresh the lockfile.",
       "type": "shell",
-      "command": "pnpm dlx npm-check-updates --deep --peer --upgrade && pnpm install"
+      "command": "pnpm run deps:update"
     },
     {
       "label": "Build: Website",
@@ -59,8 +63,8 @@
       "problemMatcher": "$tsc-watch"
     },
     {
-      "label": "Lint: All",
-      "detail": "Run Markdown, TypeScript, and Prettier checks.",
+      "label": "Lint: All (verify)",
+      "detail": "Run Markdown, TypeScript, Prettier, and ShellCheck checks.",
       "type": "shell",
       "command": "pnpm run lint",
       "problemMatcher": [
@@ -79,7 +83,7 @@
       ]
     },
     {
-      "label": "Lint: Markdown",
+      "label": "Lint: Markdown (verify)",
       "detail": "Check Markdown files.",
       "type": "shell",
       "command": "pnpm run lint:md",
@@ -93,7 +97,7 @@
       "problemMatcher": "$markdownlint"
     },
     {
-      "label": "Lint: Prettier",
+      "label": "Lint: Prettier (verify)",
       "detail": "Check repository formatting with Prettier.",
       "type": "shell",
       "command": "pnpm run lint:prettier"
@@ -105,7 +109,7 @@
       "command": "pnpm run lint:prettier:fix"
     },
     {
-      "label": "Lint: TypeScript",
+      "label": "Lint: TypeScript (verify)",
       "detail": "Run ESLint across the workspace.",
       "type": "shell",
       "command": "pnpm run lint:ts",
@@ -119,8 +123,20 @@
       "problemMatcher": "$eslint-stylish"
     },
     {
-      "label": "Test: Types",
-      "detail": "Type-check the application without emitting files.",
+      "label": "Lint: Workflows",
+      "detail": "Run actionlint across the workflows, with ShellCheck on every run: block.",
+      "type": "shell",
+      "command": "pnpm run lint:workflows"
+    },
+    {
+      "label": "Lint: Shell",
+      "detail": "Run ShellCheck (warning level and up) on every shell script.",
+      "type": "shell",
+      "command": "pnpm run lint:sh"
+    },
+    {
+      "label": "Lint: Typecheck",
+      "detail": "Type-check the application, specs, and scripts without emitting files.",
       "type": "shell",
       "command": "pnpm run typecheck",
       "problemMatcher": "$tsc"
@@ -150,7 +166,7 @@
       "label": "Test: All",
       "detail": "Run type checks, unit tests with coverage, and end-to-end tests.",
       "dependsOn": [
-        "Test: Types",
+        "Lint: Typecheck",
         "Test: Unit (coverage)",
         "Test: End-to-end"
       ],
@@ -161,7 +177,7 @@
       }
     },
     {
-      "label": "Verify: Gate",
+      "label": "Verify: All",
       "detail": "Run the repository completion gate.",
       "type": "shell",
       "command": "pnpm run gate",

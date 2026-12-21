@@ -6,7 +6,7 @@
       "name": "ng serve",
       "type": "chrome",
       "request": "launch",
-      "preLaunchTask": "local start",
+      "preLaunchTask": "Run: Website",
       "url": "http://localhost:4200/"
     }
   ]

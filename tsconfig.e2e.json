@@ -5,6 +5,6 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable", "ESNext.Disposable"],
     "types": ["node"]
   },
-  "include": ["e2e/**/*.ts", "playwright.config.ts"],
+  "include": ["e2e/**/*.ts", "playwright.config.ts", "scripts/*.ts"],
   "exclude": ["node_modules"]
 }
