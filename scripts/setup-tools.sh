@@ -100,7 +100,7 @@ printf """
 
 install shellcheck shellcheck shellcheck koalaman.shellcheck
 
-# The commit environment-setup pins in facioquo/agentics.
+# The actionlint commit this repository builds.
 install_actionlint 011a6d15e749bb3f2d771eed9c7aa0e7e3e10ee7
 
 # The pinned Playwright's browsers; it skips one already present. Full builds,
