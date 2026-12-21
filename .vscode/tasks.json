@@ -130,7 +130,7 @@
     },
     {
       "label": "Lint: Shell",
-      "detail": "Run ShellCheck (warning level and up) on every shell script.",
+      "detail": "Run ShellCheck on every shell script.",
       "type": "shell",
       "command": "pnpm run lint:sh"
     },
