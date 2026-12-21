@@ -46,9 +46,8 @@ jobs:
       - name: Lint workflows
         uses: raven-actions/actionlint@v2
 
-      # The zizmor step is optional. Add .github/zizmor.yml with it when the
-      # repository pins actions to major tags: zizmor's default policy fails
-      # every major-tag `uses:` above.
+      # zizmor's default policy fails every major-tag `uses:` above, so this
+      # repository's .github/zizmor.yml relaxes unpinned-uses to `ref-pin`.
       #
       # zizmor-action v0.7.0 and later installs a hash-verified wheel instead
       # of running a container, so it works on ubuntu-slim. With `version` left
@@ -65,7 +64,7 @@ jobs:
       # job with a dependabot.yml (github-actions ecosystem), the org
       # standard: it moves pins forward on a schedule the repository sets,
       # but it does not flag a vulnerable pin. The other three audits have
-      # no CI replacement; see the skill's workflow-validation reference.
+      # no CI replacement.
       #
       # advanced-security: false reports findings as annotations rather than
       # uploading SARIF, which a private repository can read only with a paid

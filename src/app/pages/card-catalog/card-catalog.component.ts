@@ -100,7 +100,7 @@ export class CardCatalogComponent implements OnInit {
   }
 
   showAll(): void {
-    const nextCard = this.images[this.page * this.pageSize + 1];
+    const nextCard = this.images.at(this.page * this.pageSize + 1);
 
     // add remaining cards
     for (let i = this.page; i < this.pages; i++) {
