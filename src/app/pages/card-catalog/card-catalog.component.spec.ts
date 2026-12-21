@@ -5,6 +5,7 @@ import { UtilityService } from "@services/utility.service";
 
 describe("CardCatalogComponent", () => {
   let u: UtilityService;
+  const scrollToEnd = vi.fn();
 
   beforeEach(async () => {
     u = {
@@ -18,7 +19,7 @@ describe("CardCatalogComponent", () => {
       randomWords: vi.fn().mockReturnValue("Title"),
       randInt: vi.fn().mockReturnValue(0),
       scrollToStart: vi.fn(),
-      scrollToEnd: vi.fn()
+      scrollToEnd
     } as unknown as UtilityService;
 
     await TestBed.configureTestingModule({
@@ -41,6 +42,6 @@ describe("CardCatalogComponent", () => {
     const cmp = fixture.componentInstance;
     cmp.pageSize = 12;
     cmp.changePageSize();
-    expect(u.scrollToEnd).toHaveBeenCalledWith("settings", 0);
+    expect(scrollToEnd).toHaveBeenCalledWith("settings", 0);
   });
 });

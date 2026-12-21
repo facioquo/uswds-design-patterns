@@ -6,4 +6,6 @@ import { Component, ChangeDetectionStrategy } from "@angular/core";
   styleUrl: "./pattern-settings.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class PatternSettingsComponent {}
+export class PatternSettingsComponent {
+  protected readonly headingId = "summary-box-key-information";
+}

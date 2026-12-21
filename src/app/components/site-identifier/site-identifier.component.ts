@@ -9,4 +9,6 @@ import { NgOptimizedImage } from "@angular/common";
   imports: [RouterLink, NgOptimizedImage],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SiteIdentifierComponent {}
+export class SiteIdentifierComponent {
+  protected readonly domain = "uswds.facioquo.com";
+}

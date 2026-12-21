@@ -86,12 +86,6 @@
             "buildTarget": "app:build"
           }
         },
-        "lint": {
-          "builder": "angular-eslint:lint",
-          "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
-          }
-        },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {

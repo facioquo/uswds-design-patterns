@@ -104,4 +104,6 @@ bootstrapApplication(AppComponent, {
       withInMemoryScrolling({ anchorScrolling: "enabled" })
     )
   ]
-}).catch((err) => console.error(err));
+}).catch((err: unknown) => {
+  console.error(err);
+});

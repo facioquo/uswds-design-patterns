@@ -28,6 +28,6 @@ describe("BubblesComponent", () => {
     fixture.detectChanges();
     const cards = fixture.componentInstance.cards;
     expect(cards.length).toBe(7);
-    expect(cards[0].title).toBe("Mock title");
+    expect(cards[0]?.title).toBe("Mock title");
   });
 });

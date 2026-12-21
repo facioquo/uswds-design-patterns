@@ -17,10 +17,20 @@ All design patterns are listed on the [uswds.facioquo.com](https://uswds.facioqu
 Install Node.js 24.15 or later in the Node 24 release line and pnpm 12, then install the locked dependencies:
 
 ```bash
-# Install packages and start the local site.
+# Install packages and developer tools, then start the local site.
 pnpm install
-pnpm run e2e:install
+bash scripts/setup-tools.sh
 pnpm start
+```
+
+In VS Code, the **Setup: Developer tools** task runs the first two steps. The [setup script](scripts/setup-tools.sh) installs ShellCheck, actionlint, and the Playwright browsers. On Linux and WSL, a browser that fails to launch for a missing system library needs `pnpm exec playwright install-deps` once per machine; it uses `sudo`.
+
+## Linting
+
+```bash
+pnpm run lint             # ESLint, Prettier, markdownlint, ShellCheck, and type checks
+pnpm run lint:fix         # apply the available fixes
+pnpm run lint:workflows   # actionlint; not in `lint`, whose CI runner lacks it
 ```
 
 ## Testing

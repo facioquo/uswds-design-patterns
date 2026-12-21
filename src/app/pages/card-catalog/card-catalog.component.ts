@@ -66,12 +66,12 @@ export class CardCatalogComponent implements OnInit {
     }
 
     // add new cards
-    for (let i = idxStart; i < idxEnd; i++) {
-      const image = this.images[i];
+    for (const [offset, image] of this.images.slice(idxStart, idxEnd).entries()) {
+      const i = idxStart + offset;
 
       // define new card
       const card: Card = {
-        id: `card-${image.id.toString()}`,
+        id: `card-${image.id}`,
         title: this.u.randomWords(15, 65),
         description: `<small>Photo by ${image.author}.</small><br />${this.u.randomWords(25, 90)}.`,
         link: image.url,
@@ -100,7 +100,7 @@ export class CardCatalogComponent implements OnInit {
   }
 
   showAll(): void {
-    const nextCard = this.images[this.page * this.pageSize + 1];
+    const nextCard = this.images.at(this.page * this.pageSize + 1);
 
     // add remaining cards
     for (let i = this.page; i < this.pages; i++) {
@@ -108,7 +108,7 @@ export class CardCatalogComponent implements OnInit {
     }
 
     // scroll to first new card
-    if (this.autoScroll) {
+    if (this.autoScroll && nextCard) {
       this.u.scrollToStart(`card-${nextCard.id}`, 500);
     }
   }
