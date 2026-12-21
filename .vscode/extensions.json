@@ -1,6 +1,9 @@
 {
   "recommendations": [
     "angular.ng-template",
-    "DavidAnson.vscode-markdownlint"
+    "DavidAnson.vscode-markdownlint",
+    "dbaeumer.vscode-eslint",
+    "EditorConfig.EditorConfig",
+    "esbenp.prettier-vscode"
   ]
 }

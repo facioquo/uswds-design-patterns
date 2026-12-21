@@ -25,6 +25,14 @@ pnpm start
 
 In VS Code, the **Setup: Developer tools** task runs the first two steps. The [setup script](scripts/setup-tools.sh) installs ShellCheck, actionlint, and the Playwright browsers. On Linux and WSL, a browser that fails to launch for a missing system library needs `pnpm exec playwright install-deps` once per machine; it uses `sudo`.
 
+## Linting
+
+```bash
+pnpm run lint             # ESLint, Prettier, markdownlint, ShellCheck, and type checks
+pnpm run lint:fix         # apply the available fixes
+pnpm run lint:workflows   # actionlint; CI runs it in its own workflow
+```
+
 ## Testing
 
 This project uses Vitest for unit/component tests and Playwright for end-to-end tests.

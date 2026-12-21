@@ -26,7 +26,8 @@ jobs:
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@v3
         with:
-          cache: true
+          # A deploy builds from a fresh download, so a poisoned cache cannot reach it.
+          cache: false
           runtime: node@24
 
       - name: Define tag

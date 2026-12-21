@@ -10,5 +10,5 @@
   "arrowParens": "always",
   "endOfLine": "lf",
   "proseWrap": "preserve",
-  "embeddedLanguageFormatting": "off"
+  "embeddedLanguageFormatting": "auto"
 }

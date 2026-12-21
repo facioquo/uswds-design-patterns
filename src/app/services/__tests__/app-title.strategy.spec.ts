@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { Title } from "@angular/platform-browser";
 import { AppTitleStrategy } from "../app-title.strategy";
 
-@Injectable({ providedIn: "any" })
+@Injectable()
 class TestStrategy extends AppTitleStrategy {
   private next = "";
   setNextTitle(t: string): void {
@@ -17,11 +17,11 @@ class TestStrategy extends AppTitleStrategy {
 describe("AppTitleStrategy", () => {
   it("sets document title with suffix using buildTitle value", () => {
     TestBed.configureTestingModule({
-      providers: [Title, { provide: AppTitleStrategy, useClass: TestStrategy }]
+      providers: [Title, TestStrategy]
     });
     const title = TestBed.inject(Title);
     const setSpy = vi.spyOn(title, "setTitle");
-    const strategy = TestBed.inject(AppTitleStrategy) as TestStrategy;
+    const strategy = TestBed.inject(TestStrategy);
     strategy.setNextTitle("Hello World");
 
     strategy.updateTitle({} as unknown as import("@angular/router").RouterStateSnapshot);

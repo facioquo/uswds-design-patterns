@@ -21,13 +21,13 @@ export class AppTitleStrategy extends TitleStrategy {
 
     // Meta (description, image)
     const deepest = this.hasRoot(snapshot) ? this.getDeepestRoute(snapshot.root) : undefined;
-    const meta = (deepest?.data?.["meta"] as PageMeta | undefined) ?? {};
+    const meta = (deepest?.data["meta"] as PageMeta | undefined) ?? {};
     const description =
       meta.description ??
-      (deepest?.data?.["description"] as string | undefined) ??
+      (deepest?.data["description"] as string | undefined) ??
       SITE_DESCRIPTION;
     const imageRaw =
-      meta.image ?? (deepest?.data?.["image"] as string | undefined) ?? SOCIAL_IMAGE_PATH;
+      meta.image ?? (deepest?.data["image"] as string | undefined) ?? SOCIAL_IMAGE_PATH;
     const origin = typeof location !== "undefined" && location.origin ? location.origin : "";
     const image = imageRaw.startsWith("http") ? imageRaw : `${origin}${imageRaw}`;
 
@@ -67,8 +67,10 @@ export class AppTitleStrategy extends TitleStrategy {
     return !!snapshot && !!(snapshot as unknown as { root?: unknown }).root;
   }
 
-  private upsert(tag: { name?: string; property?: string; content: string }): void {
-    const selector = tag.name ? `name='${tag.name}'` : `property='${tag.property}'`;
+  private upsert(
+    tag: { name: string; content: string } | { property: string; content: string }
+  ): void {
+    const selector = "name" in tag ? `name='${tag.name}'` : `property='${tag.property}'`;
     const existing = this.meta.getTag(selector);
     if (existing) {
       this.meta.updateTag(tag, selector);

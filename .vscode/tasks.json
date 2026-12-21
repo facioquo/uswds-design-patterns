@@ -64,7 +64,7 @@
     },
     {
       "label": "Lint: All (verify)",
-      "detail": "Run Markdown, TypeScript, Prettier, and ShellCheck checks.",
+      "detail": "Run ESLint, Prettier, markdownlint, ShellCheck, and type checks.",
       "type": "shell",
       "command": "pnpm run lint",
       "problemMatcher": [
@@ -74,7 +74,7 @@
     },
     {
       "label": "Lint: All (fix)",
-      "detail": "Apply available Markdown, TypeScript, and Prettier fixes.",
+      "detail": "Apply available ESLint, Prettier, and Markdown fixes.",
       "type": "shell",
       "command": "pnpm run lint:fix",
       "problemMatcher": [
@@ -136,7 +136,7 @@
     },
     {
       "label": "Lint: Typecheck",
-      "detail": "Type-check the application, specs, and scripts without emitting files.",
+      "detail": "Type-check the application, specs, scripts, and config files without emitting.",
       "type": "shell",
       "command": "pnpm run typecheck",
       "problemMatcher": "$tsc"

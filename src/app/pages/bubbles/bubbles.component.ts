@@ -29,9 +29,10 @@ export class BubblesComponent implements OnInit {
     for (let i = 0; i < max; i++) {
       const rand = this.u.randInt(this.images.length);
       const image = this.images[rand];
+      if (!image) continue;
 
       const card: Card = {
-        id: `bubble-${image.id.toString()}`,
+        id: `bubble-${image.id}`,
         title: this.u.randomWords(20, 35),
         description: "",
         link: image.url,

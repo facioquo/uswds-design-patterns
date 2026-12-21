@@ -11,4 +11,5 @@ import { RouterOutlet } from "@angular/router";
 })
 export class AppComponent {
   // TitleStrategy handles SEO meta; no extra init required here.
+  protected readonly mainId = "main-content";
 }

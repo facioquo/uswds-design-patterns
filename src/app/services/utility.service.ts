@@ -80,7 +80,7 @@ export class UtilityService {
 
   // random word
   randomWord(): string {
-    return WORD_LIST[this.randInt(WORD_LIST.length)];
+    return WORD_LIST[this.randInt(WORD_LIST.length)] ?? "";
   }
 
   // random int
