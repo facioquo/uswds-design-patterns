@@ -1,4 +1,11 @@
-import { Component, type OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
+import {
+  Component,
+  type OnInit,
+  ChangeDetectionStrategy,
+  afterNextRender,
+  inject,
+  Injector
+} from "@angular/core";
 
 import { UtilityService } from "@services/utility.service";
 import { type Card } from "@components/site-card/card.model";
@@ -26,6 +33,7 @@ export const ID = "card-catalog";
 })
 export class CardCatalogComponent implements OnInit {
   readonly u = inject(UtilityService);
+  readonly #injector = inject(Injector);
 
   images: Image[] = IMAGES;
   autoScroll = false;
@@ -114,6 +122,18 @@ export class CardCatalogComponent implements OnInit {
   }
 
   // CATALOG SETTINGS
+
+  keepSliderInPlace(slider: HTMLInputElement): void {
+    // Both the paging buttons and the cards above the slider can change height.
+    const top = slider.getBoundingClientRect().top;
+    afterNextRender(
+      () => {
+        const shift = slider.getBoundingClientRect().top - top;
+        if (shift) window.scrollBy({ top: shift, behavior: "instant" });
+      },
+      { injector: this.#injector }
+    );
+  }
 
   changeTotalCards(): void {
     // maintain a rational page size

@@ -217,6 +217,7 @@
     <!-- total cards -->
     <label class="usa-label" for="slider-total-cards">Total cards ({{ totalCards }})</label>
     <input
+      #totalSlider
       id="slider-total-cards"
       name="total-cards"
       class="usa-range"
@@ -225,6 +226,7 @@
       max="{{ maxCards }}"
       step="6"
       [(ngModel)]="totalCards"
+      (ngModelChange)="keepSliderInPlace(totalSlider)"
       aria-valuemin="6"
       attr.aria-valuemax="{{ maxCards }}"
       attr.aria-valuenow="{{ totalCards }}"
